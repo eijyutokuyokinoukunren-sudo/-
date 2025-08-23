@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>介護士のための褥瘡予防実践ガイド - 全面インフォグラフィック</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Part 1 styles */
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .kpi-box {
+            background-color: #005f73;
+            color: white;
+        }
+        .flowchart-step {
+            border-color: #0a9396;
+        }
+        .flowchart-arrow {
+            color: #0a9396;
+        }
+
+        /* Part 2 styles */
+        .container {
+            max-width: 1000px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .section-header {
+            border-left: 6px solid #4a90e2;
+            padding-left: 1rem;
+        }
+        .step-icon {
+            font-size: 3rem;
+            color: #4a90e2;
+        }
+        .step-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            background-color: #4a90e2;
+            border-radius: 9999px;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Custom styles for animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animated-card {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+        .delay-7 { animation-delay: 0.7s; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-[#005f73] text-white p-6 text-center shadow-lg">
+        <h1 class="text-3xl md:text-4xl font-bold">介護士のための褥瘡予防実践ガイド</h1>
+        <p class="mt-2 text-lg">褥瘡の全体像と予防のポイント</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <section class="mb-12">
+            <div class="card p-8 bg-white animated-card delay-1">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-700 mb-4">音声ガイド：ポジショニングと総合的ケア</h2>
+                <p class="text-gray-600 mb-4">
+                    褥瘡予防におけるポジショニングと総合的ケアの基礎知識について、音声で解説します。
+                </p>
+                <audio controls class="w-full">
+                    <source src="介護士のための褥瘡予防実践ガイド：ポジショニングと総合的ケアの基礎知識.m4a" type="audio/mp4">
+                    お使いのブラウザは音声要素をサポートしていません。
+                </audio>
+            </div>
+        </section>
+
+        <section id="introduction" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#005f73] mb-4">I. はじめに：褥瘡予防の重要性</h2>
+                <p class="text-base leading-relaxed">褥瘡は、利用者様の生活の質（QOL）を著しく低下させる深刻な問題であり、その予防は介護現場におけるケアの質を測る上で極めて重要です。この章では、褥瘡の基本的な定義と発生メカニズム、そして介護士の皆様が果たすべき重要な役割について解説します。</p>
+            </div>
+        </section>
+
+        <section id="braden-scale" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#005f73] mb-4 text-center">II. リスクアセスメント：ブレーデンスケール</h2>
+                <p class="text-center mb-6 max-w-3xl mx-auto">ブレーデンスケールは、褥瘡発生リスクを客観的に評価するためのツールです。以下の6つの項目で利用者様の状態を総合的に判断します。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">1. 知覚の認知</h4>
+                        <p class="text-sm">痛みや不快感をどの程度認識できるか。</p>
+                    </div>
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">2. 湿潤</h4>
+                        <p class="text-sm">皮膚が汗や排泄物で常に湿っているか。</p>
+                    </div>
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">3. 活動性</h4>
+                        <p class="text-sm">ベッドや椅子の移動がどの程度できるか。</p>
+                    </div>
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">4. 可動性</h4>
+                        <p class="text-sm">自分の意志で体位を変えられるか。</p>
+                    </div>
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">5. 栄養状態</h4>
+                        <p class="text-sm">食事摂取量や栄養状態がどうか。</p>
+                    </div>
+                    <div class="bg-[#94d2bd] rounded-lg p-4 shadow-md">
+                        <h4 class="text-xl font-bold text-[#005f73] mb-2">6. 摩擦とずれ</h4>
+                        <p class="text-sm">体位変換時の摩擦やずれのリスク。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="prevention-principles" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                <h2 class="text-2xl font-bold text-[#005f73] mb-4 text-center">III. 褥瘡予防の3原則と具体的なケア</h2>
+                <p class="text-center mb-6 max-w-3xl mx-auto">褥瘡を予防するためには、以下の3つの原則に基づいた総合的なアプローチが不可欠です。それぞれの原則に応じた具体的なケアが、利用者様の快適な生活を支えます。</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="rounded-lg p-6 shadow-md border-4 border-[#0a9396]">
+                        <h4 class="text-xl font-bold text-[#005f73]">原則1: 体圧分散</h4>
+                        <p class="mt-2 text-base">エアーマットや体位変換クッションの活用。2時間ごとの体位変換が基本です。</p>
+                    </div>
+                    <div class="rounded-lg p-6 shadow-md border-4 border-[#0a9396]">
+                        <h4 class="text-xl font-bold text-[#005f73]">原則2: スキンケア</h4>
+                        <p class="mt-2 text-base">皮膚の清潔保持と保湿。汗や排泄物から皮膚を保護します。</p>
+                    </div>
+                    <div class="rounded-lg p-6 shadow-md border-4 border-[#0a9396]">
+                        <h4 class="text-xl font-bold text-[#005f73]">原則3: 栄養管理</h4>
+                        <p class="mt-2 text-base">十分な栄養（特にタンパク質）の摂取。利用者様の状態に合わせた食事計画を立てます。</p>
+                    </div>
+                </div>
+                 <div class="mt-8">
+                     <div class="chart-container max-w-4xl h-[400px] md:h-[450px]">
+                        <canvas id="careMethodsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="role-of-careworker" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#005f73] mb-4 text-center">IV. 褥瘡予防における介護士の役割</h2>
+                <p class="text-center mb-6 max-w-3xl mx-auto">介護士は、利用者様に最も身近で接する専門職として、褥瘡予防において中心的な役割を担います。日々の観察と多職種との連携が成功の鍵です。</p>
+                <div class="flex flex-col md:flex-row justify-center items-center md:items-start space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="flowchart-step border-4 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+                            <p class="font-bold">1. リスクの早期発見</p>
+                        </div>
+                        <p class="text-sm mt-2 w-48">皮膚の赤みや水疱などの兆候を見逃さない</p>
+                    </div>
+                    <div class="flex items-center h-24">
+                        <p class="flowchart-arrow text-4xl font-bold transform md:-translate-y-1/2 md:rotate-0 rotate-90">→</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="flowchart-step border-4 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+                            <p class="font-bold">2. 適切なポジショニング</p>
+                        </div>
+                        <p class="text-sm mt-2 w-48">体位変換やクッション活用で圧力を分散</p>
+                    </div>
+                    <div class="flex items-center h-24">
+                        <p class="flowchart-arrow text-4xl font-bold transform md:-translate-y-1/2 md:rotate-0 rotate-90">→</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="flowchart-step border-4 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+                            <p class="font-bold">3. 多職種との連携</p>
+                        </div>
+                        <p class="text-sm mt-2 w-48">情報共有とチームアプローチの推進</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="container mx-auto p-8">
+            <section class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 leading-tight mb-4">
+                    褥瘡予防の総合的アプローチ
+                </h2>
+                <p class="text-lg md:text-xl text-gray-600">
+                    ポジショニングと総合的ケアの基礎知識
+                </p>
+            </section>
+
+            <section class="mb-16">
+                <div class="section-header mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-700">
+                        褥瘡予防の総合的アプローチ
+                    </h2>
+                </div>
+                <p class="text-lg text-gray-600 mb-8">
+                    褥瘡予防は、皮膚ケア、栄養管理、そして適切な体圧分散用具の活用を組み合わせることで、効果を最大限に高めます。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card p-8 animated-card delay-1">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="step-number">1</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-800">スキンケアの基本</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            皮膚は外部刺激から身体を守る第一のバリアです。汗や汚れはバリア機能を低下させるため、清潔に保つことが褥瘡予防の基本となります。
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>**洗浄方法**: 弱酸性の石けんやボディシャンプーを使い、タオルなどでよく泡立てます。ゴシゴシこすらず、泡で包むように優しく洗いましょう。</li>
+                            <li>**洗い流し**: 洗浄剤が皮膚に残らないよう、人肌程度のぬるま湯で十分に洗い流すことが大切です。</li>
+                            <li>**拭き方**: 全身を洗えない場合は、温かい蒸しタオルを用意し、決してこすらずに優しく押さえるように拭きましょう。</li>
+                            <li>**保湿**: 皮膚の乾燥を防ぐため、保湿剤を適切に使用することも効果的です。</li>
+                            <li>**観察**: 洗浄や清拭の際に、皮膚に赤みやただれがないか確認しましょう。</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-8 animated-card delay-2">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="step-number">2</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-800">栄養管理の重要性</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            栄養状態が悪いと、皮膚の抵抗力が低下し褥瘡ができやすくなります。
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>高タンパク質の食事を意識</li>
+                            <li>ビタミンやミネラルを摂取</li>
+                            <li>水分補給をこまめに行う</li>
+                            <li>栄養状態の観察と記録</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-8 animated-card delay-3">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="step-number">3</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-800">体圧分散用具の活用</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            適切な用具の使用は、体圧を分散し、褥瘡発生リスクを大きく減らします。
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>エアマットレス</li>
+                            <li>ウレタンマットレス</li>
+                            <li>特殊なクッション</li>
+                            <li>用具の定期的な点検</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16">
+                <div class="section-header mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-700">
+                        体位変換とポジショニングの基本
+                    </h2>
+                </div>
+                <p class="text-lg text-gray-600 mb-8">
+                    体位変換は、同じ部位に体圧がかかり続けるのを防ぐ最も重要なケアです。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8 animated-card delay-4">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">体位変換の原則</h3>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>**2時間ルール**: 一般的に2時間ごとに体位を変える</li>
+                            <li>**4時間ルール**: 体圧分散用具を使用する場合は4時間ごと</li>
+                            <li>**観察**: 皮膚の状態を常にチェックする</li>
+                            <li>**記録**: 体位変換の時間と状態を記録する</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-8 animated-card delay-5">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">ポジショニングのポイント</h3>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>**安定**: 体が安定しているか確認</li>
+                            <li>**姿勢**: 背中や腰が丸まらないようにする</li>
+                            <li>**隙間**: 身体と寝具の間に隙間ができないようにクッションを挿入</li>
+                            <li>**圧迫回避**: 骨の突出部位が圧迫されないようにする</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16">
+                <div class="section-header mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-700">
+                        介護士の役割と実践のコツ
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8 animated-card delay-6">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">観察力を高める</h3>
+                        <p class="text-gray-600">
+                            褥瘡は初期段階での発見が非常に重要です。皮膚の「赤み」「ただれ」などのサインを見逃さないようにしましょう。特に仙骨部、踵、肩甲骨部などを注意深く観察します。
+                        </p>
+                    </div>
+                    
+                    <div class="card p-8 animated-card delay-7">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">チームで連携する</h3>
+                        <p class="text-gray-600">
+                            褥瘡予防は介護士だけでなく、看護師や栄養士、理学療法士など多職種での連携が不可欠です。情報を共有し、チームで最善のケアを提供しましょう。
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-[#005f73] text-white text-center p-4 mt-8">
+        <p>&copy; 2025 褥瘡予防実践ガイド. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Part 1 scripts (for Chart.js)
+        function wrapText(label) {
+            const maxLength = 16;
+            if (typeof label !== 'string' || label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines.filter(line => line);
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const brilliantBluesPalette = {
+            primary: '#005f73',
+            secondary: '#0a9396',
+            accent1: '#94d2bd',
+            accent2: '#e9d8a6',
+            warning1: '#ee9b00',
+            warning2: '#ca6702',
+            danger1: '#bb3e03',
+            danger2: '#ae2012',
+            danger3: '#9b2226'
+        };
+
+        const careMethodsCtx = document.getElementById('careMethodsChart').getContext('2d');
+        const riskAreasLabels = ['仙骨部', '踵骨部（かかと）', '大転子部', '腸骨稜部', '肘関節部', '肩甲骨部', '後頭部'];
+        new Chart(careMethodsCtx, {
+            type: 'bar',
+            data: {
+                labels: riskAreasLabels.map(wrapText),
+                datasets: [{
+                    label: '褥瘡の好発部位（頻度順）',
+                    data: [35, 25, 15, 10, 8, 5, 2],
+                    backgroundColor: [
+                        brilliantBluesPalette.danger3,
+                        brilliantBluesPalette.danger2,
+                        brilliantBluesPalette.danger1,
+                        brilliantBluesPalette.warning2,
+                        brilliantBluesPalette.warning1,
+                        brilliantBluesPalette.accent2,
+                        brilliantBluesPalette.accent1
+                    ],
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: '褥瘡の好発部位ランキング',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
